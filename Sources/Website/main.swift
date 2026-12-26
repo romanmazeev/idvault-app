@@ -8,6 +8,7 @@ let root = URL(fileURLWithPath: files.currentDirectoryPath, isDirectory: true)
     let year = Calendar(identifier: .gregorian).component(.year, from: .now)
     let pages = try Page.allCases.map { ($0.rawValue, try $0.render(year: year)) }
     if files.fileExists(atPath: output.path) { try files.removeItem(at: output) }
+    try files.createDirectory(at: output.deletingLastPathComponent(), withIntermediateDirectories: true)
     try files.copyItem(at: root.appendingPathComponent("public"), to: output)
     for (route, html) in pages {
         let directory = output.appendingPathComponent(route)

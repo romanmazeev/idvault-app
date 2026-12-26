@@ -1,6 +1,6 @@
 # IDVault website
 
-[IDVault](https://idvault.app) is a static website generated with Swift 6.3 or later.
+[IDVault](https://idvault.app) is a static website generated with Swift 6.3 or later and [Elementary](https://github.com/elementary-swift/elementary).
 Run these commands from the repository root.
 
 ```sh
@@ -19,9 +19,13 @@ the browser after editing. The generated pages use native HTML navigation and CS
   **bold** markup for emphasis. Policy sections use
   `## [Navigation label](#stable-id) Full title` to generate both the table of
   contents and the section. Keep existing IDs stable for incoming links.
-- `Sources/Website/Layout.swift` defines routes, metadata and shared navigation.
-- `Sources/Website/Pages.swift` defines page layouts, artwork, App Store URL and email.
-- `public/` is copied into the output, including CSS, images and CNAME.
+- `Sources/Website/Layout.swift` defines routes, metadata, shared links and the document layout.
+- `Sources/Website/SiteHeader.swift` contains navigation and the mobile menu.
+- `Sources/Website/Pages/` contains the pages and individual overview components.
+- `Sources/Website/Attributes.swift` extends Elementary with ARIA attributes and tag-specific helpers.
+- `public/` is copied into the output. Shared theme variables and navigation styles live in
+  `common.css`, loaded after `apple.css` (overview) or `styles.css` (support and privacy).
+  Keep responsive overrides nested with their component using native CSS nesting.
 
 ## Deployment
 
