@@ -39,3 +39,8 @@ _site/
 
 # Local Codex/Sites runtime metadata
 .sites-runtime/
+
+# SwiftPM and generated website
+.build/
+.swiftpm/
+dist/
